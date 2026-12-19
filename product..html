@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SNEAKERS STORE | Collection</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header">
+    <a href="index.html" class="logo">SNEAKERS<span>.</span></a>
+
+    <nav class="nav">
+        <a href="index.html" data-uz="Bosh sahifa" data-en="Home" data-ru="Главная">Bosh sahifa</a>
+        <a href="product.html" class="active" data-uz="Oyoq kiyimlar" data-en="Sneakers" data-ru="Обувь">Oyoq kiyimlar</a>
+        <a href="about.html" data-uz="Biz haqimizda" data-en="About us" data-ru="О нас">Biz haqimizda</a>
+    </nav>
+
+    <select class="language" id="language">
+        <option value="uz">UZ</option>
+        <option value="en">EN</option>
+        <option value="ru">RU</option>
+    </select>
+</header>
+
+<section class="products-hero">
+    <span>THE SNEAKER COLLECTION / 2026</span>
+    <h1>FIND YOUR<br>PERFECT PAIR.</h1>
+    <p data-uz="Har bir uslub uchun o'ziga xos oyoq kiyim." data-en="Find the perfect sneakers for every style." data-ru="Найдите идеальную обувь для своего стиля.">Har bir uslub uchun o'ziga xos oyoq kiyim.</p>
+</section>
+
+<main class="catalog">
+
+    <div class="catalog-heading">
+        <div>
+            <span class="eyebrow">OUR COLLECTION</span>
+            <h2 data-uz="Barcha oyoq kiyimlar" data-en="All sneakers" data-ru="Вся обувь">Barcha oyoq kiyimlar</h2>
+        </div>
+        <span id="count">60 PRODUCTS</span>
+    </div>
+
+    <div class="catalog-controls">
+        <input id="search" type="search" placeholder="Oyoq kiyim qidirish...">
+        <select id="sort">
+            <option value="default">Standart tartib</option>
+            <option value="low">Arzonidan qimmatiga</option>
+            <option value="high">Qimmatidan arzoniga</option>
+        </select>
+    </div>
+
+    <div class="filters">
+        <button class="filter active" data-category="All">ALL</button>
+        <button class="filter" data-category="Air Max">AIR MAX</button>
+        <button class="filter" data-category="Jordan">JORDAN</button>
+        <button class="filter" data-category="Dunk">DUNK</button>
+        <button class="filter" data-category="Running">RUNNING</button>
+        <button class="filter" data-category="Lifestyle">LIFESTYLE</button>
+    </div>
+
+    <div class="products-grid" id="products"></div>
+
+</main>
+
+<div class="cart-counter">
+    <span> BAG </span>
+    <strong id="cartCount">0</strong>
+</div>
+
+<footer class="footer">
+    <a href="index.html" class="logo">SNEAKERS<span>.</span></a>
+    <p>© 2026 SNEAKERS STORE. DEMO PROJECT.</p>
+    <a href="about.html">ABOUT US ↗</a>
+</footer>
+
+<script>
+const translations = {
+    uz: {
+        search: "Oyoq kiyim qidirish...",
+        count: "ta mahsulot",
+        add: "Savatga qo'shish +",
+        empty: "Oyoq kiyim topilmadi",
+        sort: ["Standart tartib","Arzonidan qimmatiga","Qimmatidan arzoniga"]
+    },
+    en: {
+        search: "Search sneakers...",
+        count: "products",
+        add: "Add to bag +",
+        empty: "No sneakers found",
+        sort: ["Default sorting","Price: low to high","Price: high to low"]
+    },
+    ru: {
+        search: "Поиск обуви...",
+        count: "товаров",
+        add: "В корзину +",
+        empty: "Обувь не найдена",
+        sort: ["По умолчанию","Сначала дешевле","Сначала дороже"]
+    }
+};
+
+const images = [
+"photo-1542291026-7eec264c27ff",
+"photo-1460353581641-37baddab0fa2",
+"photo-1552346154-21d32810aba3",
+"photo-1495555961986-6d4c1ecb7be3",
+"photo-1600185365483-26d7a4cc7519",
+"photo-1608231387042-66d1773070a5",
+"photo-1600269452121-4f2416e55c28",
+"photo-1556906781-9a412961c28c",
+"photo-1549298916-b41d501d3772",
+"photo-1600185365926-3a2ce3cdb9eb",
+"photo-1600185365483-26d7a4cc7519",
+"photo-1552346154-21d32810aba3"
+];
+
+const models = [
+["Air Max Red","Air Max",890000],
+["Air Max White","Air Max",950000],
+["Air Max Black","Air Max",1050000],
+["Air Max Sport","Air Max",850000],
+["Air Max Classic","Air Max",990000],
+["Air Max Urban","Air Max",1100000],
+["Air Max Premium","Air Max",1250000],
+["Air Max Street","Air Max",920000],
+["Air Max Runner","Air Max",870000],
+["Air Max Edition","Air Max",1150000],
+
+["Jordan Retro","Jordan",1450000],
+["Jordan Classic","Jordan",1250000],
+["Jordan High","Jordan",1550000],
+["Jordan Low","Jordan",1190000],
+["Jordan Black","Jordan",1350000],
+["Jordan White","Jordan",1300000],
+["Jordan Red","Jordan",1490000],
+["Jordan Sport","Jordan",1420000],
+["Jordan Street","Jordan",1380000],
+["Jordan Edition","Jordan",1600000],
+
+["Dunk Low White","Dunk",850000],
+["Dunk Black","Dunk",890000],
+["Dunk Red","Dunk",920000],
+["Dunk Blue","Dunk",950000],
+["Dunk Classic","Dunk",870000],
+["Dunk Street","Dunk",990000],
+["Dunk Premium","Dunk",1050000],
+["Dunk Sport","Dunk",910000],
+["Dunk Edition","Dunk",970000],
+["Dunk Urban","Dunk",930000],
+
+["Running Pro","Running",690000],
+["Running Flex","Running",720000],
+["Running Speed","Running",780000],
+["Running Air","Running",820000],
+["Running Sport","Running",750000],
+["Running Max","Running",880000],
+["Running Light","Running",650000],
+["Running Elite","Running",950000],
+["Running Active","Running",790000],
+["Running Comfort","Running",730000],
+
+["Lifestyle Urban","Lifestyle",650000],
+["Lifestyle Classic","Lifestyle",720000],
+["Lifestyle White","Lifestyle",690000],
+["Lifestyle Black","Lifestyle",750000],
+["Lifestyle Street","Lifestyle",780000],
+["Lifestyle Premium","Lifestyle",850000],
+["Lifestyle Daily","Lifestyle",620000],
+["Lifestyle Retro","Lifestyle",810000],
+["Lifestyle Edition","Lifestyle",900000],
+["Lifestyle Modern","Lifestyle",870000],
+
+["Air Max Future","Air Max",1200000],
+["Jordan Future","Jordan",1650000],
+["Dunk Future","Dunk",1150000],
+["Running Future","Running",980000],
+["Street Future","Lifestyle",920000],
+["Air Max Pro","Air Max",1350000],
+["Jordan Pro","Jordan",1750000],
+["Dunk Pro","Dunk",1250000],
+["Running Pro Max","Running",1050000],
+["Lifestyle Pro","Lifestyle",990000]
+];
+
+const products = models.map((model,i)=>({
+    id:i+1,
+    name:model[0],
+    category:model[1],
+    price:model[2],
+    image:images[i%images.length]
+}));
+
+let currentCategory="All";
+let cart=0;
+let lang=localStorage.getItem("siteLanguage")||"uz";
+
+const grid=document.getElementById("products");
+const search=document.getElementById("search");
+const sort=document.getElementById("sort");
+
+document.getElementById("language").value=lang;
+
+function money(value){
+    return value.toLocaleString("en-US")+" so'm";
+}
+
+function updateLanguage(){
+    const t=translations[lang];
+
+    document.documentElement.lang=lang;
+    search.placeholder=t.search;
+
+    const options=sort.options;
+    t.sort.forEach((item,i)=>{
+        options[i].textContent=item;
+    });
+
+    document.querySelectorAll("[data-uz]").forEach(el=>{
+        el.innerHTML=el.getAttribute("data-"+lang);
+    });
+
+    render();
+}
+
+document.getElementById("language").addEventListener("change",e=>{
+    lang=e.target.value;
+    localStorage.setItem("siteLanguage",lang);
+    updateLanguage();
+});
+
+function render(){
+    let list=products.filter(p=>{
+        return (currentCategory==="All" || p.category===currentCategory) &&
+        p.name.toLowerCase().includes(search.value.toLowerCase());
+    });
+
+    if(sort.value==="low") list.sort((a,b)=>a.price-b.price);
+    if(sort.value==="high") list.sort((a,b)=>b.price-a.price);
+
+    document.getElementById("count").textContent=
+        list.length+" "+translations[lang].count;
+
+    if(!list.length){
+        grid.innerHTML=`<div class="empty">${translations[lang].empty}</div>`;
+        return;
+    }
+
+    grid.innerHTML=list.map(p=>`
+        <article class="product-item">
+            <div class="product-photo">
+                <img
+                src="https://images.unsplash.com/${p.image}?w=650&auto=format&fit=crop&q=85"
+                alt="${p.name}"
+                loading="lazy">
+                <span class="product-number">#${p.id}</span>
+            </div>
+            <div class="product-info">
+                <small>${p.category.toUpperCase()}</small>
+                <h3>${p.name}</h3>
+                <strong>${money(p.price)}</strong>
+                <button onclick="addToCart()"> ${translations[lang].add} </button>
+            </div>
+        </article>
+    `).join("");
+}
+
+function addToCart(){
+    cart++;
+    document.getElementById("cartCount").textContent=cart;
+}
+
+document.querySelectorAll(".filter").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+        document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCategory=btn.dataset.category;
+        render();
+    });
+});
+
+search.addEventListener("input",render);
+sort.addEventListener("change",render);
+
+updateLanguage();
+</script>
+</body>
+</html>
