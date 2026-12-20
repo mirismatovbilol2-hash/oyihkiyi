@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Products | Nike demo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="index.html">NIKE DEMO</a>
+  <nav><a href="index.html"><span lang="en">Home</span><span lang="ru">Главная</span><span lang="uz">Bosh sahifa</span></a><a href="products.html" class="on"><span lang="en">Products</span><span lang="ru">Товары</span><span lang="uz">Mahsulotlar</span></a><a href="about.html"><span lang="en">About</span><span lang="ru">О Nike</span><span lang="uz">Nike haqida</span></a><a href="contact.html"><span lang="en">Contact</span><span lang="ru">Контакты</span><span lang="uz">Aloqa</span></a></nav>
+  <div class="tools">
+    <div class="lg">
+      <button onclick="setLang('en')">EN</button>
+      <button onclick="setLang('ru')">RU</button>
+      <button onclick="setLang('uz')">UZ</button>
+    </div>
+    <button class="tt" onclick="toggleTheme()" aria-label="Dark / light">◐</button>
+  </div>
+</header>
+<main>
+<section class="sec top"><h1><span lang="en">Products</span><span lang="ru">Товары</span><span lang="uz">Mahsulotlar</span></h1><p class="lead"><span lang="en">Choose your pair.</span><span lang="ru">Выберите свою пару.</span><span lang="uz">O‘zingizga mos juftni tanlang.</span></p><div class="grid"><article class="card"><div class="pimg ph" style="--shoe:url(images/shoe-01.svg);--a:#00b894;--b:#2b59ff"><img src="https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/b7d9211c-26e7-431a-ac24-b0540fb3c00f/AIR+FORCE+1+%2707.png" alt="Air Force 1 '07" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div><span class="tag"><span lang="en">Lifestyle</span><span lang="ru">Повседневные</span><span lang="uz">Kundalik</span></span><h3>Air Force 1 '07</h3></article><article class="card"><div class="pimg ph" style="--shoe:url(images/shoe-02.svg);--a:#101018;--b:#2b59ff"><img src="https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/39a69aaf-d3b8-4f81-ae87-d51ec1103feb/W+NIKE+P-6000.png" alt="Nike P-6000" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div><span class="tag"><span lang="en">Lifestyle</span><span lang="ru">Повседневные</span><span lang="uz">Kundalik</span></span><h3>Nike P-6000</h3></article><article class="card"><div class="pimg ph" style="--shoe:url(images/shoe-03.svg);--a:#2b59ff;--b:#00c2ff"><img src="https://nk-online.uz/_next/image?url=https%3A%2F%2Fapi.nk-online.uz%2Fstorage%2Fphotos%2FiVkCmOZ4L8LlsEaioLELIO4244-400.webp&amp;w=3840&amp;q=100" alt="Sneaker 03" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div><h3><span lang="en">Sneaker</span><span lang="ru">Кроссовки</span><span lang="uz">Krossovka</span> 03</h3></article><article class="card"><div class="pimg ph" style="--shoe:url(images/shoe-04.svg);--a:#ffb703;--b:#ff4f12"><img src="https://admin.di-sport.uz/storage/galleries/2794/Of1a5uuZJdZ41C9CVg9eCW4555_002_104.png.webp" alt="Sneaker 04" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div><h3><span lang="en">Sneaker</span><span lang="ru">Кроссовки</span><span lang="uz">Krossovka</span> 04</h3></article><article class="card"><div class="pimg ph" style="--shoe:url(images/shoe-05.svg);--a:#d90429;--b:#2b0a3d"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWFEqkAW5wLoOYmc-fNA_DNRkJpy7UUWVbIKJaiiJcLhG7baLYKhRPZ3LM&amp;s=10" alt="Sneaker 05" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div><h3><span lang="en">Sneaker</span><span lang="ru">Кроссовки</span><span lang="uz">Krossovka</span> 05</h3></article><article class="card"><div class="pimg ph" style="--shoe:url(images/shoe-06.svg);--a:#ff2d8a;--b:#ff9a3c"><img src="https://admin.di-sport.uz/storage/galleries/13996/WtVNHV0bEqobYNiQQObB1jdi4UsUGCA6vGjC8r1m.jpg" alt="Sneaker 06" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div><h3><span lang="en">Sneaker</span><span lang="ru">Кроссовки</span><span lang="uz">Krossovka</span> 06</h3></article><article class="card"><div class="pimg ph" style="--shoe:url(images/shoe-07.svg);--a:#7b2cff;--b:#ff2d8a"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQungj1c8g_Nd7HwILR2u46xMsZH6VuNXVwQr8mLUHhDir2elpHdk8af6g&amp;s=10" alt="Sneaker 07" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div><h3><span lang="en">Sneaker</span><span lang="ru">Кроссовки</span><span lang="uz">Krossovka</span> 07</h3></article><article class="card"><div class="pimg ph" style="--shoe:url(images/shoe-08.svg);--a:#ff4f12;--b:#7b2cff"><img src="https://admin.di-sport.uz/storage/galleries/25638/d0IED7FRQpLjilL0CqEaTsc9mMo5IeXFgU8zXQFN.webp" alt="Sneaker 08" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div><h3><span lang="en">Sneaker</span><span lang="ru">Кроссовки</span><span lang="uz">Krossovka</span> 08</h3></article><article class="card"><div class="pimg ph" style="--shoe:url(images/shoe-09.svg);--a:#00b894;--b:#2b59ff"><img src="https://basket-16.wbbasket.ru/vol2478/part247857/247857070/images/big/1.webp?picsUpdate=0" alt="Sneaker 09" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div><h3><span lang="en">Sneaker</span><span lang="ru">Кроссовки</span><span lang="uz">Krossovka</span> 09</h3></article><article class="card"><div class="pimg ph" style="--shoe:url(images/shoe-10.svg);--a:#101018;--b:#2b59ff"><img src="https://admin.di-sport.uz/storage/galleries/13996/TD2iTY9FQh0Uss6bpYr6n4jOKZ9QjGy4NQxR53eq.jpg" alt="Sneaker 10" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div><h3><span lang="en">Sneaker</span><span lang="ru">Кроссовки</span><span lang="uz">Krossovka</span> 10</h3></article><article class="card"><div class="pimg ph" style="--shoe:url(images/shoe-11.svg);--a:#2b59ff;--b:#00c2ff"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYIu1nRWzBnUjYkkkC0n6keIpfpcugPALuUEUps9YZYSUZOCcGpllyGqCt&amp;s=10" alt="Sneaker 11" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div><h3><span lang="en">Sneaker</span><span lang="ru">Кроссовки</span><span lang="uz">Krossovka</span> 11</h3></article><article class="card"><div class="pimg ph" style="--shoe:url(images/shoe-12.svg);--a:#ffb703;--b:#ff4f12"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWoEF5ZQcfH-jU5GJTDUkZzbFGeUNsyOeY_F_HYTDZqg1Lt6cUPKP08ok&amp;s=10" alt="Sneaker 12" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div><h3><span lang="en">Sneaker</span><span lang="ru">Кроссовки</span><span lang="uz">Krossovka</span> 12</h3></article></div></section>
+</main>
+<footer class="foot">
+  <span lang="en">School Demo Day project. Not affiliated with Nike, Inc.</span><span lang="ru">Школьный проект для Demo Day. Не связан с Nike, Inc.</span><span lang="uz">Maktab Demo Day loyihasi. Nike, Inc. bilan bog‘liq emas.</span>
+</footer>
+<div class="gate" id="gate" hidden>
+  <div class="gbox">
+    <h2>Choose language · Выберите язык · Tilni tanlang</h2>
+    <button onclick="setLang('en')">🇬🇧 English</button>
+    <button onclick="setLang('ru')">🇷🇺 Русский</button>
+    <button onclick="setLang('uz')">🇺🇿 O‘zbekcha</button>
+  </div>
+</div>
+<script>
+var D = document.documentElement;
+function K(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function W(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+D.lang = K("lang") || "en";
+D.dataset.theme = K("theme") || "dark";
+function setLang(l) { D.lang = l; W("lang", l); document.getElementById("gate").hidden = true; }
+function toggleTheme() { D.dataset.theme = D.dataset.theme == "dark" ? "light" : "dark"; W("theme", D.dataset.theme); }
+if (!K("lang")) document.getElementById("gate").hidden = false;
+</script>
+</body>
+</html>

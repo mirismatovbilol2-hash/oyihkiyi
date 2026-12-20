@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Nike demo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="index.html">NIKE DEMO</a>
+  <nav><a href="index.html"><span lang="en">Home</span><span lang="ru">Главная</span><span lang="uz">Bosh sahifa</span></a><a href="products.html"><span lang="en">Products</span><span lang="ru">Товары</span><span lang="uz">Mahsulotlar</span></a><a href="about.html"><span lang="en">About</span><span lang="ru">О Nike</span><span lang="uz">Nike haqida</span></a><a href="contact.html" class="on"><span lang="en">Contact</span><span lang="ru">Контакты</span><span lang="uz">Aloqa</span></a></nav>
+  <div class="tools">
+    <div class="lg">
+      <button onclick="setLang('en')">EN</button>
+      <button onclick="setLang('ru')">RU</button>
+      <button onclick="setLang('uz')">UZ</button>
+    </div>
+    <button class="tt" onclick="toggleTheme()" aria-label="Dark / light">◐</button>
+  </div>
+</header>
+<main>
+
+<section class="sec top two">
+  <div>
+    <h1><span lang="en">Contact</span><span lang="ru">Контакты</span><span lang="uz">Aloqa</span></h1>
+    <p class="lead"><span lang="en">Questions about the project? Write to us.</span><span lang="ru">Есть вопросы по проекту? Напишите нам.</span><span lang="uz">Loyiha bo‘yicha savollar bormi? Bizga yozing.</span></p>
+    <p class="info">demo@example.com<br><span lang="en">Tashkent, Uzbekistan</span><span lang="ru">Ташкент, Узбекистан</span><span lang="uz">Toshkent, O‘zbekiston</span></p>
+  </div>
+  <form class="form" onsubmit="event.preventDefault();this.reset();document.getElementById('ok').hidden=false">
+    <label><span lang="en">Name</span><span lang="ru">Имя</span><span lang="uz">Ism</span><input required></label>
+    <label>Email<input type="email" required></label>
+    <label><span lang="en">Message</span><span lang="ru">Сообщение</span><span lang="uz">Xabar</span><textarea rows="5" required></textarea></label>
+    <button class="btn" type="submit"><span lang="en">Send message</span><span lang="ru">Отправить сообщение</span><span lang="uz">Xabarni yuborish</span></button>
+    <p id="ok" hidden><span lang="en">Thank you! This demo form does not send data.</span><span lang="ru">Спасибо! Эта демо-форма ничего не отправляет.</span><span lang="uz">Rahmat! Bu demo forma ma’lumot yubormaydi.</span></p>
+  </form>
+</section>
+</main>
+<footer class="foot">
+  <span lang="en">School Demo Day project. Not affiliated with Nike, Inc.</span><span lang="ru">Школьный проект для Demo Day. Не связан с Nike, Inc.</span><span lang="uz">Maktab Demo Day loyihasi. Nike, Inc. bilan bog‘liq emas.</span>
+</footer>
+<div class="gate" id="gate" hidden>
+  <div class="gbox">
+    <h2>Choose language · Выберите язык · Tilni tanlang</h2>
+    <button onclick="setLang('en')">🇬🇧 English</button>
+    <button onclick="setLang('ru')">🇷🇺 Русский</button>
+    <button onclick="setLang('uz')">🇺🇿 O‘zbekcha</button>
+  </div>
+</div>
+<script>
+var D = document.documentElement;
+function K(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function W(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+D.lang = K("lang") || "en";
+D.dataset.theme = K("theme") || "dark";
+function setLang(l) { D.lang = l; W("lang", l); document.getElementById("gate").hidden = true; }
+function toggleTheme() { D.dataset.theme = D.dataset.theme == "dark" ? "light" : "dark"; W("theme", D.dataset.theme); }
+if (!K("lang")) document.getElementById("gate").hidden = false;
+</script>
+</body>
+</html>
