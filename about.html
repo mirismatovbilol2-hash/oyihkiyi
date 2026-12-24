@@ -55,5 +55,25 @@ function setLang(l) { D.lang = l; W("lang", l); document.getElementById("gate").
 function toggleTheme() { D.dataset.theme = D.dataset.theme == "dark" ? "light" : "dark"; W("theme", D.dataset.theme); }
 if (!K("lang")) document.getElementById("gate").hidden = false;
 </script>
+<script>
+// Qor yog'ishi
+(function () {
+  var box = document.createElement("div");
+  box.id = "snow";
+  box.setAttribute("aria-hidden", "true");
+  for (var i = 0; i < 110; i++) {
+    var f = document.createElement("i");
+    var s = 1.5 + Math.random() * 2;
+    f.style.left = Math.random() * 100 + "%";
+    f.style.width = f.style.height = s + "px";
+    f.style.opacity = 0.35 + Math.random() * 0.5;
+    f.style.animationDuration = 8 + Math.random() * 10 + "s";
+    f.style.animationDelay = -Math.random() * 18 + "s";
+    f.style.setProperty("--dx", Math.random() * 60 - 30 + "px");
+    box.appendChild(f);
+  }
+  document.body.appendChild(box);
+})();
+</script>
 </body>
 </html>

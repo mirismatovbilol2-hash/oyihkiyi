@@ -27,9 +27,10 @@
     <p class="lead"><span lang="en">Questions about the project? Write to us.</span><span lang="ru">Есть вопросы по проекту? Напишите нам.</span><span lang="uz">Loyiha bo‘yicha savollar bormi? Bizga yozing.</span></p>
     <p class="info">demo@example.com<br><span lang="en">Tashkent, Uzbekistan</span><span lang="ru">Ташкент, Узбекистан</span><span lang="uz">Toshkent, O‘zbekiston</span></p>
   </div>
-  <form class="form" onsubmit="event.preventDefault();this.reset();document.getElementById('ok').hidden=false">
+  <form class="form" onsubmit="event.preventDefault();this.reset();document.getElementById('ok').hidden=false;location.href='https://www.nike.com/'">
     <label><span lang="en">Name</span><span lang="ru">Имя</span><span lang="uz">Ism</span><input required></label>
     <label>Email<input type="email" required></label>
+    <label><span lang="en">Phone number</span><span lang="ru">Номер телефона</span><span lang="uz">Telefon raqam</span><input type="tel" placeholder="+998 90 123 45 67" pattern="\+?[0-9 ()\-]{9,20}" required></label>
     <label><span lang="en">Message</span><span lang="ru">Сообщение</span><span lang="uz">Xabar</span><textarea rows="5" required></textarea></label>
     <button class="btn" type="submit"><span lang="en">Send message</span><span lang="ru">Отправить сообщение</span><span lang="uz">Xabarni yuborish</span></button>
     <p id="ok" hidden><span lang="en">Thank you! This demo form does not send data.</span><span lang="ru">Спасибо! Эта демо-форма ничего не отправляет.</span><span lang="uz">Rahmat! Bu demo forma ma’lumot yubormaydi.</span></p>
@@ -56,6 +57,26 @@ D.dataset.theme = K("theme") || "dark";
 function setLang(l) { D.lang = l; W("lang", l); document.getElementById("gate").hidden = true; }
 function toggleTheme() { D.dataset.theme = D.dataset.theme == "dark" ? "light" : "dark"; W("theme", D.dataset.theme); }
 if (!K("lang")) document.getElementById("gate").hidden = false;
+</script>
+<script>
+// Qor yog'ishi
+(function () {
+  var box = document.createElement("div");
+  box.id = "snow";
+  box.setAttribute("aria-hidden", "true");
+  for (var i = 0; i < 110; i++) {
+    var f = document.createElement("i");
+    var s = 1.5 + Math.random() * 2;
+    f.style.left = Math.random() * 100 + "%";
+    f.style.width = f.style.height = s + "px";
+    f.style.opacity = 0.35 + Math.random() * 0.5;
+    f.style.animationDuration = 8 + Math.random() * 10 + "s";
+    f.style.animationDelay = -Math.random() * 18 + "s";
+    f.style.setProperty("--dx", Math.random() * 60 - 30 + "px");
+    box.appendChild(f);
+  }
+  document.body.appendChild(box);
+})();
 </script>
 </body>
 </html>
